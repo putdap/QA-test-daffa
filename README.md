@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # The Product
 Please refer to https://github.com/rakamindev/ai-interview-platform/wiki for initial product specification
 
@@ -25,3 +26,6 @@ Each service has its own setup guide. Run the API first, then the web app pointe
 - This is the codebase you assess, harden, and release. Treat it as a version about to ship to a client.
 - Work in the `/assessment` folder at the repo root for your written deliverables; code changes go in `api/` or `web/`.
 - See the case-study brief you were given for what to produce and how it is evaluated.
+=======
+# QA-test-daffa
+>>>>>>> 459f2a0ff3c85e1f88c57e8c52f81810727ee4e6
