@@ -39,3 +39,8 @@ No P0 or data-integrity P1 from the audit remains in the three fixed items. The 
 ## Releasable/blocked status
 
 The GitHub Actions `quality` job is the source of truth. A tag is releasable only after `quality` passes and `release-status` reports `releasable`; any failed check leaves no releasable status and blocks promotion.
+
+The workflow-gate demonstrations were verified on the two visible pull requests:
+
+- PR #2 is blocked with a red gate run: `47497414615`.
+- PR #1 is passing with a green gate run: `47497409631`.

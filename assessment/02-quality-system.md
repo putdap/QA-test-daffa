@@ -47,3 +47,12 @@ The workflow-gate script passes locally unless `GITHUB_EVENT_PATH` is set, becau
 - **Red evidence:** root README contained unresolved merge conflict markers.
 - **Fix:** replaced it with a neutral setup/quality README.
 - **Green:** quality-net rejects merge-marker patterns.
+
+## Pull-request gate evidence
+
+- **Blocked PR:** [#2 Demonstrate blocked workflow gate](https://github.com/putdap/QA-test-daffa/pull/2)
+  - Missing PRD/spec, acceptance/test scenarios, design plan, and regression-test checkbox.
+  - Red workflow run: [47497414615](https://github.com/putdap/QA-test-daffa/actions/runs/47497414615)
+- **Passing PR:** [#1 Demonstrate passing workflow gate](https://github.com/putdap/QA-test-daffa/pull/1)
+  - PR description links the audit, quality-system evidence, and regression quality net and checks all ready inputs.
+  - Green workflow run: [47497409631](https://github.com/putdap/QA-test-daffa/actions/runs/47497409631)
