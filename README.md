@@ -1,31 +1,28 @@
-<<<<<<< HEAD
-# The Product
-Please refer to https://github.com/rakamindev/ai-interview-platform/wiki for initial product specification
+# Quality Net Platform
 
-# The Platform
-
-A two-service application used for the Product Engineer case study. It is provided as a single repository so the whole thing clones, runs, and releases as one unit.
+A two-service application with a Rails API and React web app.
 
 ```
 .
-├── api/    # Backend service (Ruby on Rails, PostgreSQL, Redis/Sidekiq)
-└── web/    # Frontend web app (React 18 + TypeScript, Vite, Tailwind)
+├── api/         # Ruby on Rails, PostgreSQL, Redis/Sidekiq
+├── web/         # React 18 + TypeScript + Vite
+└── assessment/  # Audit, quality-system, and release evidence
 ```
 
-The two services run together: the web app talks to the API over REST and WebSocket.
+## Run locally
 
-## Running it locally
+1. Start PostgreSQL and Redis.
+2. Follow [`api/README.md`](api/README.md) to configure and start the API on port 3001.
+3. Follow [`web/README.md`](web/README.md), then run `npm install` and `npm run dev` in `web/`.
 
-Each service has its own setup guide. Run the API first, then the web app pointed at it.
+The web app runs on `http://localhost:5173` and expects `http://localhost:3001/api/v1` unless overridden by `VITE_API_BASE_URL`.
 
-1. **API** — see [`api/README.md`](api/README.md). Rails app; needs Ruby (see `api/.ruby-version`), PostgreSQL, and Redis. It serves on `http://localhost:3001`.
-2. **Web** — see [`web/README.md`](web/README.md). Vite app; `npm install`, copy `.env.example` to `.env`, point `VITE_API_BASE_URL` at the API, then `npm run dev`. It serves on `http://localhost:5173`.
+## Quality commands
 
-## Notes for the case study
+```bash
+npm --prefix web ci --ignore-scripts
+npm --prefix web run build
+node scripts/quality-net.mjs
+```
 
-- This is the codebase you assess, harden, and release. Treat it as a version about to ship to a client.
-- Work in the `/assessment` folder at the repo root for your written deliverables; code changes go in `api/` or `web/`.
-- See the case-study brief you were given for what to produce and how it is evaluated.
-=======
-# QA-test-daffa
->>>>>>> 459f2a0ff3c85e1f88c57e8c52f81810727ee4e6
+Workflow and release gates are in [`.github/workflows/quality.yml`](.github/workflows/quality.yml).

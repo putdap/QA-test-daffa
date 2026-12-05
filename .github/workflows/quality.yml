@@ -1,0 +1,38 @@
+name: Quality Net
+
+on:
+  push:
+  pull_request:
+  release:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install web dependencies
+        working-directory: web
+        run: npm install
+      - name: Build web
+        working-directory: web
+        run: npm run build
+      - name: Run regression quality net
+        run: node scripts/quality-net.mjs
+      - name: Enforce Definition of Ready
+        if: github.event_name == 'pull_request'
+        run: node scripts/workflow-gate.mjs
+
+  release-status:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'RELEASE STATUS=releasable - quality checks passed'
