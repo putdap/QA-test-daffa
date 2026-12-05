@@ -44,3 +44,5 @@ The workflow-gate demonstrations were verified on the two visible pull requests:
 
 - PR #2 is blocked with a red gate run: `47497414615`.
 - PR #1 is passing with a green gate run: `47497409631`.
+
+`main` is protected so changes must enter through a pull request and pass the repository status gate.
