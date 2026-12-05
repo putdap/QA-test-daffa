@@ -56,3 +56,5 @@ The workflow-gate script passes locally unless `GITHUB_EVENT_PATH` is set, becau
 - **Passing PR:** [#1 Demonstrate passing workflow gate](https://github.com/putdap/QA-test-daffa/pull/1)
   - PR description links the audit, quality-system evidence, and regression quality net and checks all ready inputs.
   - Green workflow run: [47497409631](https://github.com/putdap/QA-test-daffa/actions/runs/47497409631)
+
+The `main` branch also has a classic branch-protection rule requiring pull requests and passing status checks before merge.
