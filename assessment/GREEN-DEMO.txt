@@ -1,1 +1,2 @@
 Passing gate demo: linked PRD/spec, acceptance criteria, design plan, and regression quality-net coverage.
+Rerun with complete ready inputs.
